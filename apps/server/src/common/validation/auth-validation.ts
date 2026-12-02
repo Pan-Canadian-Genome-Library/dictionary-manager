@@ -30,12 +30,11 @@ export const userDataResponseSchema = z.object({
 				.optional(),
 		),
 		pcgl_id: z.string(),
-		site_admin: z.boolean().default(false),
 		data_admin: z.boolean().default(false),
 	}),
 	study_authorizations: z.object({
-		editable_studies: z.array(z.string()),
-		readable_studies: z.array(z.string()),
+		editable_studies: z.array(z.string()).optional(),
+		readable_studies: z.array(z.string()).optional(),
 	}),
 	dac_authorizations: z.array(
 		z.object({
@@ -46,9 +45,9 @@ export const userDataResponseSchema = z.object({
 	),
 	groups: z.array(
 		z.object({
-			id: z.coerce.string(),
+			id: z.coerce.string().optional(),
 			name: z.string(),
-			description: z.string(),
+			description: z.string().optional(),
 		}),
 	),
 });
